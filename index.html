@@ -25,29 +25,22 @@
   </div>
 </section>
 
-<!-- Login / cadastro -->
-<section id="scr-auth" class="screen" hidden>
+<!-- Entrar numa conferência (sem conta, só nome + código) -->
+<section id="scr-join" class="screen" hidden>
   <div class="card narrow">
     <div class="brand dark"><i></i>Contagem de Estoque</div>
-    <div class="seg"><button id="tabIn" class="on">Entrar</button><button id="tabUp">Criar conta</button></div>
-    <form id="authForm" autocomplete="on">
-      <label id="lName" hidden>Seu nome<input id="aName" autocomplete="name"></label>
-      <label>E-mail<input id="aEmail" type="email" autocomplete="email" required></label>
-      <label>Senha<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
-      <button class="pri" id="authBtn">Entrar</button>
+    <form id="joinForm" autocomplete="off">
+      <label>Seu nome<input id="jName" autocomplete="name" required maxlength="40" placeholder="Ex.: João"></label>
+      <label>Código da conferência<input id="jCode" required maxlength="8" autocapitalize="characters" spellcheck="false" placeholder="K7P3Q9" class="codein"></label>
+      <button class="pri" id="joinBtn">Entrar</button>
     </form>
-    <button class="lnk" id="forgot">Esqueci a senha</button>
-    <p class="mut sm" id="authHint">A primeira conta criada vira administradora. As outras precisam ser aprovadas por um administrador.</p>
-  </div>
-</section>
-
-<!-- Aguardando aprovação -->
-<section id="scr-wait" class="screen" hidden>
-  <div class="card narrow">
-    <div class="brand dark"><i></i>Contagem de Estoque</div>
-    <h2 id="waitT">Aguardando aprovação</h2>
-    <p class="mut" id="waitP">Sua conta foi criada. Peça ao administrador para liberar seu acesso na aba Equipe. Esta tela atualiza sozinha.</p>
-    <button id="waitOut">Sair</button>
+    <div class="or"><span>ou</span></div>
+    <button id="newBtn">Criar nova conferência</button>
+    <form id="newForm" hidden>
+      <label>Nome da conferência<input id="nName" maxlength="60" placeholder="Ex.: Inventário Dezembro"></label>
+      <p class="mut sm">Você será o supervisor: cria as áreas, importa produtos e acompanha a equipe. O app gera um código para passar aos contadores.</p>
+      <button class="pri" id="createBtn">Criar e entrar</button>
+    </form>
   </div>
 </section>
 
@@ -55,12 +48,12 @@
 <div id="scr-app" hidden>
 <header class="top">
   <div class="in">
-    <div class="brand"><i></i>Contagem</div>
-    <div class="who"><span class="dot" id="syncDot"></span><span id="syncTx">Conectando…</span><button class="lnk light" id="outBtn">Sair</button></div>
+    <div class="brand"><i></i><span id="confTx">Contagem</span></div>
+    <div class="who"><span class="dot" id="syncDot"></span><span id="syncTx">Conectando…</span><button class="lnk light" id="codeBtn" hidden></button><button class="lnk light" id="outBtn">Sair</button></div>
   </div>
   <nav class="tabs" id="tabs">
     <a href="#contar">Contar</a><a href="#ao-vivo">Ao vivo</a><a href="#relatorio">Relatório</a>
-    <a href="#areas" data-adm hidden>Áreas</a><a href="#produtos" data-adm hidden>Produtos</a><a href="#equipe" data-adm hidden>Equipe <span id="pendBadge" class="badge" hidden></span></a>
+    <a href="#areas" data-adm hidden>Áreas</a><a href="#produtos" data-adm hidden>Produtos</a><a href="#equipe" data-adm hidden>Equipe</a>
   </nav>
 </header>
 
@@ -110,7 +103,7 @@
     <button class="pri">Criar área</button>
   </form>
   <div id="areaAdm"></div>
-  <div class="danger"><h3>Novo inventário</h3><p class="mut sm">Apaga todas as contagens e volta as áreas para pendente. Produtos, áreas e equipe são mantidos.</p><button id="resetBtn">Zerar contagens</button> <span id="resetProg" class="sm mut"></span></div>
+  <p class="mut sm" style="margin-top:28px">Para um novo inventário, saia e crie uma nova conferência. As contagens desta ficam guardadas.</p>
 </main>
 
 <main id="v-produtos" class="band" hidden>
@@ -126,7 +119,7 @@
 
 <main id="v-equipe" class="band" hidden>
   <h2>Equipe</h2>
-  <p class="mut">Cada pessoa instala o app e cria a própria conta. Aqui você libera o acesso e define quem é administrador.</p>
+  <p class="mut">Quem entra com o código aparece aqui. Defina quem é supervisor ou remova quem não deve participar.</p>
   <div id="teamT"></div>
 </main>
 </div>
