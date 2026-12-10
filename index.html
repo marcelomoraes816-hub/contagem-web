@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15181b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contagem">
+<title>Contagem de Estoque</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Configuração inicial do Firebase (só aparece se config.js estiver vazio) -->
+<section id="scr-setup" class="screen" hidden>
+  <div class="card narrow">
+    <div class="brand dark"><i></i>Contagem de Estoque</div>
+    <h2>Conectar ao Firebase</h2>
+    <p class="mut">Cole aqui o bloco <b>firebaseConfig</b> do seu projeto (Console do Firebase → Configurações do projeto → Seus apps → Web). Isso é feito uma vez por aparelho. Para não precisar disso, preencha o arquivo <code>src/config.js</code> antes de gerar o app.</p>
+    <textarea id="cfgTxt" rows="9" placeholder='apiKey: "AIza...",&#10;authDomain: "seu-projeto.firebaseapp.com",&#10;projectId: "seu-projeto",&#10;...'></textarea>
+    <button class="pri" id="cfgSave">Salvar e continuar</button>
+  </div>
+</section>
+
+<!-- Login / cadastro -->
+<section id="scr-auth" class="screen" hidden>
+  <div class="card narrow">
+    <div class="brand dark"><i></i>Contagem de Estoque</div>
+    <div class="seg"><button id="tabIn" class="on">Entrar</button><button id="tabUp">Criar conta</button></div>
+    <form id="authForm" autocomplete="on">
+      <label id="lName" hidden>Seu nome<input id="aName" autocomplete="name"></label>
+      <label>E-mail<input id="aEmail" type="email" autocomplete="email" required></label>
+      <label>Senha<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <button class="pri" id="authBtn">Entrar</button>
+    </form>
+    <button class="lnk" id="forgot">Esqueci a senha</button>
+    <p class="mut sm" id="authHint">A primeira conta criada vira administradora. As outras precisam ser aprovadas por um administrador.</p>
+  </div>
+</section>
+
+<!-- Aguardando aprovação -->
+<section id="scr-wait" class="screen" hidden>
+  <div class="card narrow">
+    <div class="brand dark"><i></i>Contagem de Estoque</div>
+    <h2 id="waitT">Aguardando aprovação</h2>
+    <p class="mut" id="waitP">Sua conta foi criada. Peça ao administrador para liberar seu acesso na aba Equipe. Esta tela atualiza sozinha.</p>
+    <button id="waitOut">Sair</button>
+  </div>
+</section>
+
+<!-- App principal -->
+<div id="scr-app" hidden>
+<header class="top">
+  <div class="in">
+    <div class="brand"><i></i>Contagem</div>
+    <div class="who"><span class="dot" id="syncDot"></span><span id="syncTx">Conectando…</span><button class="lnk light" id="outBtn">Sair</button></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#contar">Contar</a><a href="#ao-vivo">Ao vivo</a><a href="#relatorio">Relatório</a>
+    <a href="#areas" data-adm hidden>Áreas</a><a href="#produtos" data-adm hidden>Produtos</a><a href="#equipe" data-adm hidden>Equipe <span id="pendBadge" class="badge" hidden></span></a>
+  </nav>
+</header>
+
+<main id="v-contar" class="band" hidden>
+  <div class="row"><select id="areaSel" aria-label="Área" class="grow"></select><span id="areaAct"></span></div>
+  <div class="ainfo" id="areaInfo"></div>
+  <div class="scan">
+    <form class="label" id="scanForm" autocomplete="off">
+      <button type="button" class="cambtn" id="camBtn"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 5h2v14H3zm3 0h1v14H6zm2 0h3v14H8zm4 0h1v14h-1zm3 0h2v14h-2zm3 0h1v14h-1zm2 0h1v14h-1z"/></svg>Ler com a câmera</button>
+      <label for="code">Ou bipe com o leitor / digite o código e tecle Enter</label>
+      <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Aguardando leitura…">
+      <div class="qrow">
+        <label class="ql">Qtd<input id="mult" type="number" value="1" inputmode="numeric"></label>
+        <button class="pri" type="submit">Adicionar</button>
+      </div>
+      <div class="row sm hint"><span>A quantidade volta a 1 após cada leitura. Use -1 para estornar.</span><button type="button" class="lnk" id="kbBtn">Esconder teclado</button></div>
+    </form>
+    <div class="big" id="lastBox" aria-live="polite"><div class="mut">A última leitura aparece aqui.</div></div>
+  </div>
+  <h3>Sua contagem nesta área</h3>
+  <div id="myList"></div>
+</main>
+
+<main id="v-ao-vivo" class="band" hidden>
+  <h2>Ao vivo</h2>
+  <div class="kpis" id="kpis"></div>
+  <h3>Quem está contando</h3><div class="people" id="people"></div>
+  <h3>Áreas</h3><div id="areaBoard"></div>
+</main>
+
+<main id="v-relatorio" class="band" hidden>
+  <h2>Relatório</h2>
+  <div class="row filters">
+    <input id="rq" placeholder="Buscar código ou descrição" class="grow">
+    <select id="rf"><option value="all">Todos</option><option value="div">Só divergências</option><option value="nao">Não contados</option><option value="sem">Sem cadastro</option></select>
+    <select id="ra"></select>
+  </div>
+  <div class="row"><button class="pri" id="dlCsv">Exportar consolidado</button><button id="dlArea">Exportar por área e contador</button><span id="rSum" class="mut sm"></span></div>
+  <div id="repT"></div>
+</main>
+
+<main id="v-areas" class="band" hidden>
+  <h2>Áreas e responsáveis</h2>
+  <form class="grid3" id="areaForm">
+    <input id="nArea" placeholder="Nome da área (ex.: Corredor A)" required>
+    <select id="nWho"></select>
+    <button class="pri">Criar área</button>
+  </form>
+  <div id="areaAdm"></div>
+  <div class="danger"><h3>Novo inventário</h3><p class="mut sm">Apaga todas as contagens e volta as áreas para pendente. Produtos, áreas e equipe são mantidos.</p><button id="resetBtn">Zerar contagens</button> <span id="resetProg" class="sm mut"></span></div>
+</main>
+
+<main id="v-produtos" class="band" hidden>
+  <h2>Produtos</h2>
+  <p class="mut">Opcional. Com o cadastro, a leitura mostra a descrição, avisa código desconhecido e o relatório calcula a diferença contra o sistema.</p>
+  <label class="sm b" for="imp">Cole do Excel: código; descrição; quantidade no sistema (uma linha por produto)</label>
+  <textarea id="imp" rows="6" placeholder="7891000100103;Leite integral 1L;48&#10;7896004000855;Arroz 5kg;120"></textarea>
+  <div class="row"><button class="pri" id="impBtn">Importar / atualizar</button><span id="impProg" class="mut sm"></span></div>
+  <div class="row between"><h3 id="pCount">Cadastro</h3><input id="pq" placeholder="Buscar" class="w280"></div>
+  <div id="prodT"></div>
+  <div class="danger"><button id="clrItems">Apagar todo o cadastro</button> <span id="clrProg" class="sm mut"></span></div>
+</main>
+
+<main id="v-equipe" class="band" hidden>
+  <h2>Equipe</h2>
+  <p class="mut">Cada pessoa instala o app e cria a própria conta. Aqui você libera o acesso e define quem é administrador.</p>
+  <div id="teamT"></div>
+</main>
+</div>
+
+<!-- Câmera -->
+<div id="cam" hidden>
+  <div class="camtop"><b id="camArea"></b><button id="torchBtn" hidden>Lanterna</button><button class="pri" id="camClose">Fechar</button></div>
+  <div id="reader"></div>
+  <div class="camlast" id="camLast">Aponte para o código de barras</div>
+  <div class="camq"><span>Qtd por leitura</span><button data-m="-1">−</button><b id="camMult">1</b><button data-m="1">+</button></div>
+</div>
+
+<div class="ov" id="ov" hidden><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+<div id="boot" class="screen"><div class="brand dark"><i></i>Carregando…</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
