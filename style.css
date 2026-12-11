@@ -108,3 +108,13 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ld{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}.ld.on{background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.25)}
 #confTx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
 @media(max-width:600px){#syncTx{display:none}.top .brand{font-size:18px}.who{gap:2px}#codeBtn,#outBtn{font-size:13px;padding:0 6px;min-height:36px}}
+
+.pad{margin-top:12px;border:1.5px solid var(--line,#d8c9b0);border-radius:14px;padding:10px;background:rgba(255,255,255,.55)}
+.padt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.padt button{padding:10px 6px;border-radius:10px;font-weight:700;opacity:.7}
+.padt button.on{opacity:1;outline:3px solid #e8731a;outline-offset:-3px}
+.padk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.padk button{font-size:26px;font-weight:800;min-height:58px;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.padk button:active{transform:scale(.96)}
+.padk .padc{font-size:17px}.padk .padok{grid-column:span 2;font-size:20px}
+.tgt{outline:3px solid #e8731a!important;outline-offset:1px}

@@ -69,7 +69,17 @@
         <label class="ql">Qtd<input id="mult" type="number" value="1" inputmode="numeric"></label>
         <button class="pri" type="submit">Adicionar</button>
       </div>
-      <div class="row sm hint"><span>A quantidade volta a 1 após cada leitura. Use -1 para estornar.</span><button type="button" class="lnk" id="kbBtn">Esconder teclado</button></div>
+      <div class="row sm hint"><span>A quantidade volta a 1 após cada leitura. Use -1 para estornar.</span><button type="button" class="lnk" id="padBtn">Teclado numérico</button><button type="button" class="lnk" id="kbBtn">Esconder teclado</button></div>
+      <div class="pad" id="pad" hidden>
+        <div class="padt"><button type="button" data-t="code" class="on">Digitar código</button><button type="button" data-t="mult">Digitar Qtd</button></div>
+        <div class="padk">
+          <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+          <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+          <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+          <button type="button" data-k="del" aria-label="Apagar">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="-">−</button>
+          <button type="button" data-k="clr" class="padc">Limpar</button><button type="button" data-k="ok" class="pri padok" id="padOk">Adicionar</button>
+        </div>
+      </div>
     </form>
     <div class="big" id="lastBox" aria-live="polite"><div class="mut">A última leitura aparece aqui.</div></div>
   </div>
