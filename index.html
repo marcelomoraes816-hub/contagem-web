@@ -109,9 +109,17 @@
 <main id="v-produtos" class="band" hidden>
   <h2>Produtos</h2>
   <p class="mut">Opcional. Com o cadastro, a leitura mostra a descrição, avisa código desconhecido e o relatório calcula a diferença contra o sistema.</p>
-  <label class="sm b" for="imp">Cole do Excel: código; descrição; quantidade no sistema (uma linha por produto)</label>
+  <div class="filebox">
+    <label class="pri filebtn">Escolher arquivo Excel ou CSV<input type="file" id="xfile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden></label>
+    <span class="mut sm">O app identifica as colunas de código, descrição e quantidade. Você confere antes de importar.</span>
+  </div>
+  <div id="xmap"></div>
+  <details class="paste"><summary>Ou colar do Excel</summary>
+  <label class="sm b" for="imp">Cole aqui: código; descrição; quantidade no sistema (uma linha por produto)</label>
   <textarea id="imp" rows="6" placeholder="7891000100103;Leite integral 1L;48&#10;7896004000855;Arroz 5kg;120"></textarea>
-  <div class="row"><button class="pri" id="impBtn">Importar / atualizar</button><span id="impProg" class="mut sm"></span></div>
+  <div class="row"><button id="impBtn">Importar texto colado</button></div>
+  </details>
+  <p id="impProg" class="b"></p>
   <div class="row between"><h3 id="pCount">Cadastro</h3><input id="pq" placeholder="Buscar" class="w280"></div>
   <div id="prodT"></div>
   <div class="danger"><button id="clrItems">Apagar todo o cadastro</button> <span id="clrProg" class="sm mut"></span></div>
