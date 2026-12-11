@@ -89,3 +89,22 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .filebtn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:9px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;margin:0;font-size:16px}
 .xmap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.xmap .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:600px){.xmap .cols{grid-template-columns:minmax(0,1fr)}}
 .xmap .scroll{overflow-x:auto;margin-top:10px}.xmap table{font-size:13px}.paste{margin:10px 0}.paste summary{cursor:pointer;font-weight:600;padding:8px 0}
+
+/* ao vivo com gráficos */
+.c2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.livetop{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;align-items:stretch;margin-top:12px}
+.livetop .kpis{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.livetop .c2{margin:0}
+@media(max-width:700px){.livetop{grid-template-columns:minmax(0,1fr)}}
+.ringbox{display:flex;align-items:center;justify-content:center}
+.ring{display:flex;gap:14px;align-items:center}.ring svg{width:120px;height:120px;flex:none}.ring b{font-size:30px;display:block;line-height:1}
+.chart svg{display:block;max-width:100%}.chart text{font-size:11px;fill:var(--mut)}
+.grid2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:900px){.grid2c{grid-template-columns:minmax(0,1fr)}}
+.grid2c .c2{margin:0}
+.prow{padding:10px 0;border-bottom:1px solid var(--line)}.prow:last-child{border-bottom:0}
+.prow .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.prow .t b{font-size:16px}
+.prow .sub{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:6px 0 4px}.hb i{display:block;height:100%;border-radius:6px;background:var(--acc);transition:width .6s}
+.hb.ok i{background:var(--ok)}.hb.p i{background:var(--mut)}
+.ld{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}.ld.on{background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.25)}
+#confTx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+@media(max-width:600px){#syncTx{display:none}.top .brand{font-size:18px}.who{gap:2px}#codeBtn,#outBtn{font-size:13px;padding:0 6px;min-height:36px}}

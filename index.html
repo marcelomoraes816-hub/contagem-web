@@ -78,10 +78,16 @@
 </main>
 
 <main id="v-ao-vivo" class="band" hidden>
-  <h2>Ao vivo</h2>
-  <div class="kpis" id="kpis"></div>
-  <h3>Quem está contando</h3><div class="people" id="people"></div>
-  <h3>Áreas</h3><div id="areaBoard"></div>
+  <div class="row between" style="margin-top:0"><h2>Ao vivo</h2><span class="mut sm" id="liveUpd"></span></div>
+  <div class="livetop">
+    <div class="c2 ringbox"><div id="covRing"></div></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="c2"><div class="row between" style="margin:0"><h3 style="margin:0">Ritmo da contagem</h3><span class="sm mut" id="rateInfo"></span></div><div id="rate" class="chart"></div></div>
+  <div class="grid2c">
+    <div class="c2"><h3 style="margin-top:0">Por pessoa</h3><div id="people"></div></div>
+    <div class="c2"><h3 style="margin-top:0">Por área</h3><div id="areaBoard"></div></div>
+  </div>
 </main>
 
 <main id="v-relatorio" class="band" hidden>
