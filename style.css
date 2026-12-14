@@ -118,3 +118,6 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .padk button:active{transform:scale(.96)}
 .padk .padc{font-size:17px}.padk .padok{grid-column:span 2;font-size:20px}
 .tgt{outline:3px solid #e8731a!important;outline-offset:1px}
+
+.supd{margin:2px 0 8px}.supd summary{cursor:pointer;color:var(--mut,#7a6a55);font-size:14px;padding:4px 0}
+.supbox{border:1.5px dashed #e8731a;border-radius:12px;padding:10px;margin-top:6px}
